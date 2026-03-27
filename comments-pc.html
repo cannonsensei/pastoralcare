@@ -31,7 +31,10 @@ body { font-family: 'Montserrat', sans-serif; font-size: 14px; background: var(-
 /* SHARED CARD */
 .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .card-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.card-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #CF007B; }
+.card-header[style*="background:var(--navy)"] .card-title,
+.card-header[style*="background: var(--navy)"] .card-title { color: #fff; }
+.card-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-light); font-style: italic; transition: color 0.15s; }
+.card.has-selection .card-title { color: #CF007B; font-style: normal; }
 .card-required { font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); flex-shrink: 0; }
 .card-body { padding: 12px 14px; }
 .section-clear { font-family: 'Montserrat', sans-serif; font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); background: none; border: none; cursor: pointer; transition: color 0.12s; padding: 0; }
@@ -106,7 +109,7 @@ select {
 /* PREVIEW */
 .preview-card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--white); overflow: hidden; }
 .preview-header { background: var(--navy); padding: 10px 14px; display: flex; align-items: center; gap: 8px; }
-.preview-header-title { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.preview-header-title { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #fff; }
 .preview-name-badge { margin-left: auto; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pink); }
 .preview-body { padding: 14px; font-size: 12.5px; line-height: 1.75; color: var(--text-dark); font-weight: 500; min-height: 110px; }
 .placeholder-text { color: var(--text-light); font-style: italic; font-size: 12px; }
@@ -190,6 +193,20 @@ select {
 .com-enc-opts { display:flex; flex-direction:column; gap:5px; margin-top:4px; }
 
 @media (max-width:700px) { .com-activity-groups { grid-template-columns:1fr; } }
+/* CHECKLIST */
+.checklist-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); margin-bottom:12px; overflow:hidden; }
+.checklist-header { background:var(--navy); padding:10px 14px; display:flex; align-items:center; }
+.checklist-header-title { font-size:0.6rem; font-weight:700; letter-spacing:0.13em; text-transform:uppercase; color:#fff; }
+.checklist-body { padding:10px 12px; }
+.checklist-title { font-size:0.55rem; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; color:var(--text-light); margin-bottom:8px; }
+.checklist-grid { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4, auto); grid-auto-flow:column; gap:4px 16px; }
+.checklist-item { display:flex; align-items:center; gap:7px; font-size:11px; font-weight:600; padding:3px 0; }
+.checklist-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; transition:background 0.15s; }
+.checklist-dot.done { background:var(--pink); }
+.checklist-dot.empty { background:var(--border); }
+.checklist-label { color:var(--text-mid); transition:color 0.15s; }
+.checklist-label.done { color:var(--text-dark); }
+.checklist-label.optional { font-weight:500; color:var(--text-light); font-style:italic; }
 </style>
 </head>
 <body>
@@ -211,7 +228,7 @@ select {
 <div class="gen-container">
   <div class="gen-left">
     <div class="card">
-      <div class="card-header"><span class="card-title">Student Details</span></div>
+      <div class="card-header" style="background:var(--navy);border-bottom:none;"><span class="card-title">Student Details</span></div>
       <div class="card-body">
         <div class="info-grid" style="grid-template-columns:1fr 1fr 1fr;">
           <div class="field-group">
@@ -240,6 +257,14 @@ select {
     <div id="gen-sections" style="margin-top:0;"></div>
   </div>
   <div class="gen-right">
+    <div class="checklist-card" id="checklist-card">
+      <div class="checklist-header">
+        <span class="checklist-header-title">Section Checklist</span>
+      </div>
+      <div class="checklist-body">
+        <div class="checklist-grid" id="checklist-grid"></div>
+      </div>
+    </div>
     <div class="preview-card">
       <div class="preview-header">
         <span class="preview-header-title">Live Preview</span>
@@ -1148,7 +1173,64 @@ function allOptsMap() {
   return m;
 }
 
+// ═══════════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════════
+function renderChecklist() {
+  const grid = document.getElementById('checklist-grid');
+  if (!grid) return;
+
+  const items = [
+    { label: '1 · Opening Remark',             key: 'opening',       required: true  },
+    { label: '2 · Community Participation',     key: 'community',     required: false },
+    { label: '3 · SOAR Participation',          key: 'soar',          required: true  },
+    { label: '4 · RVE Participation',           key: 'rve',           required: true  },
+    { label: '5 · Pastoral Care Framework',     key: 'wellbeing',     required: false },
+    { label: '6 · Class Participation',         key: 'participation', required: false },
+    { label: '7 · Personal Comment(s)',         key: 'personal',      required: false },
+    { label: '8 · Closing Comment(s)',          key: 'closing',       required: false },
+  ];
+
+  grid.innerHTML = '';
+  for (const item of items) {
+    let done = false;
+    if (item.key === 'community') {
+      done = communityState.opening !== null &&
+             (communityState.activities.length > 0 || communityState.encouragement !== null);
+    } else {
+      const v = sel[item.key];
+      done = Array.isArray(v) ? v.length > 0 : v !== null && v !== undefined;
+    }
+
+    // Toggle has-selection on the corresponding card
+    const cardGrp = document.getElementById(`gen-opts-${item.key}`);
+    const card = cardGrp ? cardGrp.closest('.card') : null;
+    if (card) card.classList.toggle('has-selection', done);
+    // Community card has no gen-opts, find by com-card-body
+    if (item.key === 'community') {
+      const comBody = document.getElementById('com-card-body');
+      const comCard = comBody ? comBody.closest('.card') : null;
+      if (comCard) comCard.classList.toggle('has-selection', done);
+    }
+
+    const row = document.createElement('div');
+    row.className = 'checklist-item';
+
+    const dot = document.createElement('div');
+    dot.className = 'checklist-dot ' + (done ? 'done' : 'empty');
+
+    const lbl = document.createElement('span');
+    lbl.className = 'checklist-label' + (done ? ' done' : ' optional');
+    lbl.textContent = item.label + (item.required ? '' : '');
+
+    row.appendChild(dot);
+    row.appendChild(lbl);
+    grid.appendChild(row);
+  }
+}
+
 function updatePreview() {
+  renderChecklist();
   const name=document.getElementById('student-name').value.trim()||'[Name]';
   document.getElementById('preview-name-badge').textContent=name;
   // refresh option text in generator
