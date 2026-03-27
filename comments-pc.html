@@ -31,7 +31,7 @@ body { font-family: 'Montserrat', sans-serif; font-size: 14px; background: var(-
 /* SHARED CARD */
 .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .card-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.card-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #B2006A; }
+.card-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #CF007B; }
 .card-required { font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); flex-shrink: 0; }
 .card-body { padding: 12px 14px; }
 .section-clear { font-family: 'Montserrat', sans-serif; font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); background: none; border: none; cursor: pointer; transition: color 0.12s; padding: 0; }
@@ -39,6 +39,10 @@ body { font-family: 'Montserrat', sans-serif; font-size: 14px; background: var(-
 .section-expand { font-family: 'Montserrat', sans-serif; font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); background: none; border: none; cursor: pointer; transition: color 0.12s; padding: 0; }
 .section-expand:hover { color: var(--text-mid); }
 .card-header-actions { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.pronoun-toggle { display:flex; border:1.5px solid var(--border); border-radius:3px; overflow:hidden; flex-shrink:0; }
+.pronoun-toggle button { font-family:'Montserrat',sans-serif; font-size:0.55rem; font-weight:700; letter-spacing:0.09em; text-transform:uppercase; padding:3px 8px; border:none; background:var(--white); color:var(--text-light); cursor:pointer; transition:background 0.12s, color 0.12s; }
+.pronoun-toggle button:first-child { border-right:1px solid var(--border); }
+.pronoun-toggle button.active { background:var(--navy); color:#fff; }
 
 /* INPUTS */
 input[type="text"], select, textarea {
@@ -64,8 +68,8 @@ select {
 .btn-danger:hover { background: #ffe0e0; opacity: 1; }
 
 /* ── GENERATOR ── */
-.gen-container { max-width: 960px; margin: 0 auto; padding: 22px 20px 60px; display: grid; grid-template-columns: 1fr 330px; gap: 14px; align-items: start; }
-.gen-left { display: flex; flex-direction: column; gap: 20px; }
+.gen-container { max-width: 1080px; margin: 0 auto; padding: 22px 20px 60px; display: grid; grid-template-columns: 1fr 413px; gap: 14px; align-items: start; }
+.gen-left { display: flex; flex-direction: column; gap: 32px; }
 .gen-right { display: flex; flex-direction: column; gap: 12px; position: sticky; top: 68px; }
 
 .info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
@@ -108,6 +112,8 @@ select {
 .placeholder-text { color: var(--text-light); font-style: italic; font-size: 12px; }
 .preview-footer { border-top: 1px solid var(--border); padding: 9px 14px; display: flex; align-items: center; gap: 10px; }
 .word-count { font-size: 0.57rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+.char-count { font-size: 0.57rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); }
+.char-count.over-limit { color: var(--pink); font-weight: 700; }
 .copy-feedback { font-size: 0.57rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); opacity: 0; transition: opacity 0.3s; }
 .copy-feedback.visible { opacity: 1; }
 
@@ -119,7 +125,7 @@ select {
 .bank-section-header { width: 100%; background: none; border: none; border-bottom: 1px solid transparent; padding: 11px 14px; display: flex; align-items: center; gap: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; text-align: left; transition: background 0.12s; }
 .bank-section-header:hover { background: var(--bg); }
 .bank-section-header.open { border-bottom-color: var(--border); }
-.bank-section-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #B2006A; }
+.bank-section-title { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: #CF007B; }
 .bank-section-count { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.08em; color: var(--text-light); background: var(--navy-tint); border-radius: 10px; padding: 1px 7px; }
 .bank-arrow { margin-left: auto; color: var(--text-light); font-size: 9px; transition: transform 0.2s; flex-shrink: 0; }
 .bank-section-header.open .bank-arrow { transform: rotate(180deg); }
@@ -164,6 +170,26 @@ select {
 
 /* MASTHEAD LOGO */
 .masthead-logo { height: 70px; width: auto; flex-shrink: 0; margin-right: 16px; display: block; padding: 10px 0; }
+/* COMMUNITY CARD */
+.com-section-label { font-size:0.57rem; font-weight:700; letter-spacing:0.11em; text-transform:uppercase; color:#2a4a7f; padding:10px 0 6px; border-top:1px solid var(--border); margin-top:4px; }
+.com-section-label:first-child { border-top:none; padding-top:0; margin-top:0; }
+.com-preview-box { background:var(--navy-tint); border:1.5px solid var(--border); border-radius:var(--radius); padding:8px 10px; font-size:12px; font-weight:500; color:var(--text-mid); line-height:1.6; margin-bottom:12px; font-style:italic; }
+.com-preview-box strong { font-style:normal; font-weight:700; color:var(--text-dark); font-size:0.55rem; letter-spacing:0.1em; text-transform:uppercase; display:block; margin-bottom:3px; }
+.com-opening-opts { display:flex; flex-direction:column; gap:5px; margin-bottom:12px; }
+.com-opening-opt { border:1.5px solid var(--border); border-radius:var(--radius); padding:7px 10px; cursor:pointer; font-size:11.5px; font-weight:500; line-height:1.5; color:var(--text-mid); transition:border-color 0.12s, background 0.12s, color 0.12s; user-select:none; }
+.com-opening-opt:hover { border-color:#b0b8cc; color:var(--text-dark); }
+.com-opening-opt.selected { border-color:var(--navy); background:var(--navy); color:#fff; }
+.com-activity-groups { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:10px; }
+.com-group { display:flex; flex-direction:column; gap:5px; }
+.com-group-title { font-size:0.55rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#2a4a7f; padding-bottom:5px; border-bottom:1px solid var(--border); margin-bottom:2px; }
+.com-activity-chip { display:flex; align-items:center; gap:6px; padding:5px 0; cursor:pointer; user-select:none; }
+.com-activity-chip input[type=checkbox] { width:13px; height:13px; flex-shrink:0; accent-color:var(--navy); cursor:pointer; }
+.com-activity-chip span { font-size:11.5px; font-weight:500; color:var(--text-mid); transition:color 0.1s; }
+.com-activity-chip:hover span { color:var(--text-dark); }
+.com-activity-chip.checked span { color:var(--navy); font-weight:600; }
+.com-enc-opts { display:flex; flex-direction:column; gap:5px; margin-top:4px; }
+
+@media (max-width:700px) { .com-activity-groups { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -187,14 +213,14 @@ select {
     <div class="card">
       <div class="card-header"><span class="card-title">Student Details</span></div>
       <div class="card-body">
-        <div class="info-grid">
+        <div class="info-grid" style="grid-template-columns:1fr 1fr 1fr;">
           <div class="field-group">
             <label class="field-label" for="student-name">Student Name</label>
             <input type="text" id="student-name" placeholder="e.g. Sophie" oninput="updatePreview()">
           </div>
           <div class="field-group">
             <label class="field-label" for="year-level">Year Level</label>
-            <select id="year-level" onchange="onSemesterChange(); updatePreview()">
+            <select id="year-level" onchange="onYearLevelChange()">
               <option value="">— Select —</option>
               <option>Year 7</option><option>Year 8</option><option>Year 9</option>
               <option>Year 10</option><option>Year 11</option><option>Year 12</option>
@@ -211,7 +237,7 @@ select {
         </div>
       </div>
     </div>
-    <div id="gen-sections"></div>
+    <div id="gen-sections" style="margin-top:0;"></div>
   </div>
   <div class="gen-right">
     <div class="preview-card">
@@ -224,8 +250,9 @@ select {
       </div>
       <div class="preview-footer">
         <span class="word-count" id="word-count">0 words</span>
+        <span class="char-count" id="char-count">0 / 2300 chars</span>
         <span class="copy-feedback" id="copy-feedback">Copied!</span>
-        <button class="btn btn-primary" onclick="copyComment()">Copy Comment</button>
+        <button class="btn btn-primary" style="margin-left:auto;" onclick="copyComment()">Copy Comment</button>
       </div>
     </div>
     <div class="card">
@@ -256,6 +283,22 @@ select {
   </div>
 
   <div id="bank-sections"></div>
+
+  <!-- Descriptor word bank -->
+  <div class="bank-section">
+    <button class="bank-section-header" id="bank-hdr-descriptors" onclick="toggleBankSection('descriptors')">
+      <span class="bank-section-title">Descriptor Word Bank</span>
+      <span class="bank-arrow">▼</span>
+    </button>
+    <div class="bank-body" id="bank-body-descriptors">
+      <p style="font-size:12px;color:var(--text-mid);font-weight:500;line-height:1.6;margin-bottom:12px;">A reference list of tone words for use when writing or editing comments. Add your own words to either list.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;" id="descriptor-grid"></div>
+      <div style="margin-top:10px;">
+        <button class="btn btn-secondary" onclick="saveDescriptorBank()">Save Changes</button>
+        <span class="save-feedback" id="desc-saved-fb">Saved</span>
+      </div>
+    </div>
+  </div>
 
   <div class="reset-section">
     <div class="reset-text"><strong>Reset to defaults</strong><br>Restore all comment bank sentences and context sentences to their original values. All custom additions and edits will be lost.</div>
@@ -334,7 +377,7 @@ const DEFAULT_BOILERPLATE = {
 };
 
 const DEFAULT_SECTIONS = [
-  { key:'opening', label:'1 · Opening Remark', multi:false, subgroups:[
+  { key:'opening', label:'1 · Pastoral Care | Opening Remark', multi:false, subgroups:[
     { label:'Warm & Sociable', options:[
       {id:'o1',  text:'[NAME] is a friendly student who makes all her peers feel welcome and included.'},
       {id:'o2',  text:'[NAME] is a friendly and positive member of our pastoral care class.'},
@@ -361,7 +404,110 @@ const DEFAULT_SECTIONS = [
       {id:'o13', text:'[NAME] has settled in well to daily life at St Aidan\'s.'},
     ]},
   ]},
-  { key:'participation', label:'2 · Class Participation', multi:false, subgroups:[
+  { key:'community', label:'2 · St Aidan\'s | Community Participation', custom:'community', subgroups:[] },
+  { key:'soar', label:'3 · SOAR Participation', multi:false, required:true, subgroups:[
+    { label:'Strong Engagement', options:[
+      {id:'s1', text:'[NAME] is an active participant of our SOAR lessons, in relation to [SOAR_UNIT]. She often helps lead class discussions and makes thoughtful contributions.'},
+      {id:'s2', text:'[NAME] engages meaningfully in our SOAR lessons, in relation to [SOAR_UNIT]. She made thoughtful contributions to class discussions.'},
+    ]},
+    { label:'Moderate Engagement', options:[
+      {id:'s3', text:'[NAME] participated in lessons and occasionally shared thoughtful contributions during our discussions about [SOAR_UNIT].'},
+    ]},
+    { label:'Limited — Encouraged to Contribute', options:[
+      {id:'s4', text:'[NAME] demonstrates limited engagement with our SOAR lessons. She is encouraged to make more contributions to class discussions about [SOAR_UNIT].'},
+      {id:'s5', text:'[NAME] attends SOAR lessons but seldom contributes to our class discussions about [SOAR_UNIT]. I encourage her to share her deeper insights which she tends to reserve for her peers.'},
+    ]},
+  ]},
+  { key:'rve', label:'4 · RVE Participation', multi:true, maxSelect:2, required:true, subgroups:[
+    { label:'Discussion — Strong', options:[
+      {id:'r1', text:'She made thoughtful contributions to class discussions during RVE, in which [RVE_UNIT]. Her participation contributed greatly toward building a positive classroom culture.'},
+      {id:'r2', text:'She engaged actively and with genuine curiosity in RVE, in which [RVE_UNIT], contributing meaningfully to class discussions and activities.'},
+    ]},
+    { label:'Discussion — Developing', options:[
+      {id:'r4', text:'She engaged with the RVE unit, in which [RVE_UNIT], though she is encouraged to contribute more readily to class discussions and share her insights.'},
+      {id:'r5', text:'She is encouraged to contribute more readily to class discussions and share her perspectives during RVE, in which [RVE_UNIT].'},
+    ]},
+    { label:'Written Reflection — Strong', options:[
+      {id:'r6', text:'Her written reflections were equally detailed and considered.'},
+      {id:'r7', text:'She offered considered observations in her reflective journal, demonstrating thoughtful engagement with the unit.'},
+    ]},
+    { label:'Written Reflection — Developing', options:[
+      {id:'r8', text:'She provided considered responses in her reflective journal.'},
+      {id:'r9', text:'She is encouraged to provide greater depth in her written responses and reflective journal.'},
+    ]},
+  ]},
+  { key:'wellbeing', label:'5 · Pastoral Care Framework', multi:true, maxSelect:3, subgroups:[
+    { label:'Lead — Strong', options:[
+      {id:'wl1', cat:'Lead', text:'[NAME] is a proactive student who continually seeks opportunities to extend her abilities. She is always willing to lend a helping hand and lead by example, inspiring others to follow suit.'},
+      {id:'wl2', cat:'Lead', text:'[NAME] consistently demonstrates a positive attitude in our Pastoral Care Class. She leads by example, fostering a culture of inclusivity.'},
+      {id:'wl4', cat:'Lead', text:'[NAME] identifies areas for improvement and actively seeks out opportunities to develop her skills. Her dedication to personal growth is commendable.'},
+      {id:'wl3', cat:'Lead', text:'[NAME] inspires others with her passion and enthusiasm for her work. Her ability to inspire others has been instrumental in achieving success.'},
+      {id:'wl5', cat:'Lead', text:'[NAME] has much to contribute as a leader. She is commended for her involvement in a variety of activities and extracurriculars which has provided her an opportunity to steer a team towards a common goal.'},
+      {id:'wl10', cat:'Lead', text:'Through her involvement in a range of service activities, [NAME] is developing her leadership skills. Her ability to inspire others through her enthusiasm and diligence is commendable.'},
+    ]},
+    { label:'Lead — Developing', options:[
+      {id:'wl6', cat:'Lead', text:'[NAME] is a natural motivator but she must remember that leadership also involves setting an example for others.'},
+      {id:'wl11', cat:'Lead', text:'[NAME] is a natural motivator but she must remember that leadership also involves setting an example for others. She is encouraged to take greater efforts to wear her uniform correctly and to arrive at class on time.'},
+      {id:'wl7', cat:'Lead', text:'[NAME] has boundless passion and enthusiasm for her interests, but she must remember to remain open to feedback which could help develop her leadership skills.'},
+      {id:'wl8', cat:'Lead', text:'[NAME] performed extremely well academically, but she should consider taking on a role in a service organisation to develop her leadership skills.'},
+    ]},
+    { label:'Include — Strong', options:[
+      {id:'wi1', cat:'Include', text:'[NAME] is a supportive and welcoming presence in our Pastoral Care class. She makes efforts to ensure everyone feels included and valued.'},
+      {id:'wi2', cat:'Include', text:'[NAME] consistently shows kindness and acceptance towards all students and celebrates the unique qualities and strengths of each individual. Her leadership in promoting inclusion and diversity is commendable.'},
+      {id:'wi3', cat:'Include', text:'[NAME] makes a conscious effort to make everyone feel welcome and valued in our Pastoral Care class. She has shown empathy towards her classmates and has actively sought out opportunities to learn more about her peers.'},
+      {id:'wi7', cat:'Include', text:'[NAME] maintains caring and respectful relationships with her peers. She has been a warm and welcoming presence for new students.'},
+      {id:'wi8', cat:'Include', text:'[NAME] maintains caring and respectful relationships with her peers. She has been a warm and welcoming presence for her Year 8 buddy.'},
+      {id:'wi4', cat:'Include', text:'[NAME] has an impressive willingness to listen and learn from others who have different perspectives or experiences. She has shown a great deal of empathy and respect towards her peers and has made an effort to create an environment where everyone feels heard and valued.'},
+      {id:'wi5', cat:'Include', text:'[NAME] displays care and compassion for her peers, often assisting them with problem questions and listening without judgment.'},
+    ]},
+    { label:'Include — Developing', options:[
+      {id:'wi6', cat:'Include', text:'[NAME] has developed positive relationships with a close circle of peers in our pastoral care class. While this is important, she would benefit from extending her connections to other peers, especially during pastoral care activities.'},
+    ]},
+    { label:'Amplify — Strong', options:[
+      {id:'wa1', cat:'Amplify', text:'[NAME] has grown in her ability to manage competing demands, demonstrating resilience and a positive attitude towards challenges.'},
+      {id:'wa2', cat:'Amplify', text:'[NAME] has shown resilience in the face of challenging situations and has employed effective strategies to remain focused and productive.'},
+      {id:'wa3', cat:'Amplify', text:'[NAME] has developed an impressive ability to balance competing commitments. She has been able to prioritise her responsibilities effectively, ensuring that each task is completed with care and attention to detail.'},
+      {id:'wa5', cat:'Amplify', text:'[NAME] is taking proactive steps to manage demands and prioritise her commitments. She has been an excellent role model for her peers, demonstrating that with dedication and effort, it is possible to succeed academically while maintaining a healthy balance.'},
+      {id:'wa6', cat:'Amplify', text:'[NAME] has demonstrated maturity through her attentiveness, openness and curiosity during class discussions and group activities.'},
+      {id:'wa7', cat:'Amplify', text:'There has been a marked improvement in [NAME]\'s time management over the course of the term. She has become more self-aware and better equipped to identify and address potential stressors, which has had a positive impact on her overall well-being.'},
+      {id:'wa8', cat:'Amplify', text:'It is clear that [NAME] recognises the importance of maintaining a healthy work-life balance. She has demonstrated a commitment to managing competing commitments by setting realistic goals, creating a structured schedule, and staying organised.'},
+      {id:'wa9', cat:'Amplify', text:'Overall, [NAME] has done an excellent job managing competing commitments this semester. She has demonstrated a high level of resilience, resourcefulness, and determination, and I have no doubt she will continue to excel in her academic pursuits.'},
+    ]},
+    { label:'Amplify — Developing', options:[
+      {id:'wa4', cat:'Amplify', text:'[NAME] has made a concerted effort to prioritise her well-being this term. She has been proactive in seeking out resources and support when needed and has been able to maintain a positive attitude despite the pressures of the increased academic workload.'},
+    ]},
+    { label:'Connect — Strong', options:[
+      {id:'wc1', cat:'Connect', text:'[NAME] has a strong sense of social responsibility and consistently demonstrates a willingness to help others.'},
+      {id:'wc2', cat:'Connect', text:'[NAME] has made significant progress in building positive relationships with others. She has been kind, respectful, and considerate of her peers\'s feelings.'},
+      {id:'wc3', cat:'Connect', text:'[NAME] has a natural ability to connect with her peers and demonstrate an understanding of their feelings and perspectives.'},
+      {id:'wc4', cat:'Connect', text:'[NAME] has shown tremendous growth in demonstrating respect and empathy towards her peers and teachers.'},
+      {id:'wc6', cat:'Connect', text:'[NAME] has taken the initiative to listen to others and shown understanding in difficult situations.'},
+    ]},
+    { label:'Connect — Developing', options:[
+      {id:'wc5', cat:'Connect', text:'[NAME] needs to show greater respect and empathy towards others. She has not always taken the time to understand the perspectives of her peers, and I encourage her to work on her communication skills and actively listen to others to create a more inclusive classroom environment.'},
+      {id:'wc7', cat:'Connect', text:'I am concerned about [NAME]\'s lack of respect and empathy towards her classmates and teachers. She has demonstrated a disregard for others\' feelings and has sometimes made comments that are hurtful. It is important for her to understand that her actions have consequences and to work on improving her behaviour.'},
+      {id:'wc8', cat:'Connect', text:'[NAME] has struggled to show respect and empathy towards her peers and teachers. Her comments and actions have been disrespectful and have negatively impacted the classroom environment. It is important for her to consider others\' feelings to foster positive relationships.'},
+    ]},
+    { label:'Care — Strong', options:[
+      {id:'wca4', cat:'Care', text:'[NAME] consistently demonstrates positive behaviours both inside and outside the classroom. She is respectful to everyone she encounters and always puts her best foot forward.'},
+      {id:'wca5', cat:'Care', text:'[NAME] is a role model for her peers when it comes to positive behaviours. She is always respectful, courteous, and considerate.'},
+      {id:'wca6', cat:'Care', text:'[NAME] consistently treats her classmates and teachers with respect and empathy. She actively listens to others, considers their perspectives, and responds with kindness and understanding.'},
+      {id:'wca9', cat:'Care', text:'[NAME] consistently displays positive behaviours in the classroom. She consistently shows respect towards her teachers and peers, and her enthusiasm for learning is infectious.'},
+      {id:'wca10', cat:'Care', text:'[NAME] is a model of positive behaviour in the classroom. She is respectful, responsible, and always willing to lend a helping hand to her peers.'},
+      {id:'wca11', cat:'Care', text:'[NAME] consistently demonstrates positive behaviours, including being respectful and responsible in the classroom. Her positive attitude towards learning sets an excellent example for her classmates.'},
+      {id:'wca12', cat:'Care', text:'Her positive attitude and active involvement in school events and activities have helped to create a welcoming and inclusive school environment.'},
+      {id:'wca13', cat:'Care', text:'Her involvement in various school clubs and organisations has allowed her to build strong relationships within the school community, positively impacting her overall school experience.'},
+      {id:'wca14', cat:'Care', text:'She consistently shows a strong sense of school pride, attending events and encouraging others to do the same.'},
+    ]},
+    { label:'Care — Developing', options:[
+      {id:'wca1', cat:'Care', text:'[NAME] has been working hard to improve her communication skills, and it has been a pleasure to see her grow in her ability to express herself clearly and respectfully.'},
+      {id:'wca2', cat:'Care', text:'[NAME] has actively participated in Pastoral Care class, demonstrating a strong sense of social responsibility and engagement with her peers.'},
+      {id:'wca3', cat:'Care', text:'[NAME] consistently exhibits positive behaviours in the classroom. She is respectful to her classmates and teachers, and always listens attentively during lessons.'},
+      {id:'wca7', cat:'Care', text:'[NAME] consistently demonstrates positive behaviours, including showing kindness and empathy to her peers.'},
+      {id:'wca8', cat:'Care', text:'[NAME] has demonstrated a positive attitude and behaviour in class which has been very impressive. She is always willing to help her classmates and approaches her schoolwork with a can-do mindset.'},
+    ]},
+  ]},
+  { key:'participation', label:'6 · Pastoral Care | Class Participation', multi:false, subgroups:[
     { label:'Strong & Active Engagement', options:[
       {id:'p7',  text:'She always engages in group activities, games and discussions during our daily morning pastoral care classes.'},
       {id:'p8',  text:'She engages in group activities, games and discussions enthusiastically during our daily morning pastoral care classes.'},
@@ -382,105 +528,18 @@ const DEFAULT_SECTIONS = [
       {id:'p3',  text:'She has clear goals, which she pursues with enthusiasm; however, she does not always prioritise pastoral care sessions. As a senior student in the school, I encourage her to be more consistent in representing the values of the school and modelling the presentation and behaviour expected of a student.'},
     ]},
   ]},
-  { key:'soar', label:'3 · SOAR Participation', multi:false, required:true, subgroups:[
-    { label:'Strong Engagement', options:[
-      {id:'s1', text:'[NAME] is an active participant of our SOAR lessons. She often helps lead class discussions and makes thoughtful contributions.'},
-      {id:'s2', text:'[NAME] engages meaningfully in our SOAR lessons. She made thoughtful contributions to class discussions.'},
-    ]},
-    { label:'Moderate Engagement', options:[
-      {id:'s3', text:'[NAME] participated in lessons and occasionally shared thoughtful contributions during our discussions.'},
-    ]},
-    { label:'Leadership Role Noted', options:[
-      {id:'s6', text:'[NAME] showed initiative by taking on a leadership role in the Year 11 Dinner Dance, and she also demonstrated responsibility by assisting younger students during St Aidan\'s Day.'},
-    ]},
-    { label:'Limited — Encouraged to Contribute', options:[
-      {id:'s4', text:'[NAME] demonstrates limited engagement with our SOAR lessons. She is encouraged to make more contributions to class discussions.'},
-      {id:'s5', text:'[NAME] attends SOAR lessons but seldom contributes to our class discussions. I encourage her to share her deeper insights which she tends to reserve for her peers.'},
-    ]},
-  ]},
-  { key:'rve', label:'4 · RVE Participation', multi:false, required:true, subgroups:[
-    { label:'Strong — Journal & Discussion', options:[
-      {id:'r1', text:'[NAME] offered considered observations in her reflective journal and in class discussion and participated thoughtfully in class activities during RVE.'},
-      {id:'r2', text:'[NAME] made thoughtful contributions to class discussions during RVE. Her participation contributed greatly toward building a positive classroom culture. Her written reflections were equally detailed and considered.'},
-    ]},
-    { label:'Moderate — Journal Strong, Discussion Developing', options:[
-      {id:'r4', text:'[NAME] provided considered responses in her journal during RVE; however, she is encouraged to contribute more readily to class discussions and share her insights.'},
-      {id:'r5', text:'[NAME] provided considered responses in her RVE journal which showed maturity and deep thinking; she is encouraged to contribute more readily to class discussions and share her insights.'},
-    ]},
-    { label:'Needs Improvement', options:[
-      {id:'r3', text:'[NAME] is encouraged to contribute more readily to class discussions and provide more depth in her written responses during RVE.'},
-    ]},
-  ]},
-  { key:'wellbeing', label:'5 · Wellbeing & Character', multi:true, maxSelect:3, subgroups:[
-    { label:'Lead — Proactive & Self-Directed', options:[
-      {id:'wl1', cat:'Lead', text:'[NAME] is a proactive student who continually seeks opportunities to extend her abilities. She is always willing to lend a helping hand and lead by example, inspiring others to follow suit.'},
-      {id:'wl2', cat:'Lead', text:'[NAME] consistently demonstrates a positive attitude in our Pastoral Care Class. She leads by example, fostering a culture of inclusivity.'},
-      {id:'wl4', cat:'Lead', text:'[NAME] identifies areas for improvement and actively seeks out opportunities to develop her skills. Her dedication to personal growth is commendable.'},
-    ]},
-    { label:'Lead — Motivating Others', options:[
-      {id:'wl3', cat:'Lead', text:'[NAME] inspires others with her passion and enthusiasm for her work. Her ability to inspire others has been instrumental in achieving success.'},
-      {id:'wl5', cat:'Lead', text:'[NAME] has much to contribute as a leader. She is commended for her involvement in a variety of activities and extracurriculars which has provided her an opportunity to steer a team towards a common goal.'},
-      {id:'wl6', cat:'Lead', text:'[NAME] is a natural motivator but she must remember that leadership also involves setting an example for others.'},
-    ]},
-    { label:'Lead — Challenged Herself', options:[
-      {id:'wl9', cat:'Lead', text:'[NAME] challenged herself by taking on a leadership role this semester. In her role as a coordinator for the Year 11 Dinner Dance, she took on important responsibilities which led to a highly successful event.'},
-      {id:'wl7', cat:'Lead', text:'[NAME] has boundless passion and enthusiasm for her interests, but she must remember to remain open to feedback which could help develop her leadership skills.'},
-      {id:'wl8', cat:'Lead', text:'[NAME] performed extremely well academically, but she should consider taking on a role in a service organisation to develop her leadership skills.'},
-    ]},
-    { label:'Include — Welcoming & Inclusive', options:[
-      {id:'wi1', cat:'Include', text:'[NAME] is a supportive and welcoming presence in our Pastoral Care class. She makes efforts to ensure everyone feels included and valued.'},
-      {id:'wi2', cat:'Include', text:'[NAME] consistently shows kindness and acceptance towards all students and celebrates the unique qualities and strengths of each individual. Her leadership in promoting inclusion and diversity is commendable.'},
-      {id:'wi3', cat:'Include', text:'[NAME] makes a conscious effort to make everyone feel welcome and valued in our Pastoral Care class. She has shown empathy towards her classmates and has actively sought out opportunities to learn more about her peers.'},
-      {id:'wi7', cat:'Include', text:'[NAME] maintains caring and respectful relationships with her peers. She has been a warm and welcoming presence for new students.'},
-    ]},
-    { label:'Include — Empathetic Listener', options:[
-      {id:'wi4', cat:'Include', text:'[NAME] has an impressive willingness to listen and learn from others who have different perspectives or experiences. She has shown a great deal of empathy and respect towards her peers and has made an effort to create an environment where everyone feels heard and valued.'},
-      {id:'wi5', cat:'Include', text:'[NAME] displays care and compassion for her peers, often assisting them with problem questions and listening without judgment.'},
-    ]},
-    { label:'Include — Needs to Broaden Connections', options:[
-      {id:'wi6', cat:'Include', text:'[NAME] has developed positive relationships with a close circle of peers in our pastoral care class. While this is important, she would benefit from extending her connections to other peers, especially during pastoral care activities.'},
-    ]},
-    { label:'Amplify — Managing Demands', options:[
-      {id:'wa1', cat:'Amplify', text:'[NAME] has grown in her ability to manage competing demands, demonstrating resilience and a positive attitude towards challenges.'},
-      {id:'wa2', cat:'Amplify', text:'[NAME] has shown resilience in the face of challenging situations and has employed effective strategies to remain focused and productive.'},
-      {id:'wa3', cat:'Amplify', text:'[NAME] has developed an impressive ability to balance competing commitments. She has been able to prioritise her responsibilities effectively, ensuring that each task is completed with care and attention to detail.'},
-      {id:'wa5', cat:'Amplify', text:'[NAME] is taking proactive steps to manage demands and prioritise her commitments. She has been an excellent role model for her peers, demonstrating that with dedication and effort, it is possible to succeed academically while maintaining a healthy balance.'},
-    ]},
-    { label:'Amplify — Wellbeing & Maturity', options:[
-      {id:'wa4', cat:'Amplify', text:'[NAME] has made a concerted effort to prioritise her well-being this term. She has been proactive in seeking out resources and support when needed and has been able to maintain a positive attitude despite the pressures of the increased academic workload.'},
-      {id:'wa6', cat:'Amplify', text:'[NAME] has demonstrated maturity through her attentiveness, openness and curiosity during class discussions and group activities.'},
-    ]},
-    { label:'Connect — Social Responsibility & Relationships', options:[
-      {id:'wc1', cat:'Connect', text:'[NAME] has a strong sense of social responsibility and consistently demonstrates a willingness to help others.'},
-      {id:'wc2', cat:'Connect', text:'[NAME] has made significant progress in building positive relationships with others. She has been kind, respectful, and considerate of her peers\' feelings.'},
-      {id:'wc3', cat:'Connect', text:'[NAME] has a natural ability to connect with her peers and demonstrate an understanding of their feelings and perspectives.'},
-      {id:'wc4', cat:'Connect', text:'[NAME] has shown tremendous growth in demonstrating respect and empathy towards her peers and teachers.'},
-      {id:'wc6', cat:'Connect', text:'[NAME] challenged herself this semester by being a proactive member of our Year 11 community. Through her work as part of the Dinner Dance team, she took on responsibilities and contributed meaningfully, leading to a highly successful event.'},
-    ]},
-    { label:'Connect — Needs to Improve', options:[
-      {id:'wc5', cat:'Connect', text:'[NAME] needs to show greater respect and empathy towards others. She has not always taken the time to understand the perspectives of her peers, and I encourage her to work on her communication skills and actively listen to others to create a more inclusive classroom environment.'},
-    ]},
-    { label:'Care — Positive Behaviour (Strong)', options:[
-      {id:'wca4', cat:'Care', text:'[NAME] consistently demonstrates positive behaviours both inside and outside the classroom. She is respectful to everyone she encounters and always puts her best foot forward.'},
-      {id:'wca5', cat:'Care', text:'[NAME] is a role model for her peers when it comes to positive behaviours. She is always respectful, courteous, and considerate.'},
-      {id:'wca6', cat:'Care', text:'[NAME] consistently treats her classmates and teachers with respect and empathy. She actively listens to others, considers their perspectives, and responds with kindness and understanding.'},
-      {id:'wca9', cat:'Care', text:'[NAME] consistently displays positive behaviours in the classroom. She consistently shows respect towards her teachers and peers, and her enthusiasm for learning is infectious.'},
-    ]},
-    { label:'Care — Positive Behaviour (Developing)', options:[
-      {id:'wca1', cat:'Care', text:'[NAME] has been working hard to improve her communication skills, and it has been a pleasure to see her grow in her ability to express herself clearly and respectfully.'},
-      {id:'wca2', cat:'Care', text:'[NAME] has actively participated in Pastoral Care class, demonstrating a strong sense of social responsibility and engagement with her peers.'},
-      {id:'wca3', cat:'Care', text:'[NAME] consistently exhibits positive behaviours in the classroom. She is respectful to her classmates and teachers, and always listens attentively during lessons.'},
-      {id:'wca7', cat:'Care', text:'[NAME] consistently demonstrates positive behaviours, including showing kindness and empathy to her peers.'},
-      {id:'wca8', cat:'Care', text:'[NAME] has demonstrated a positive attitude and behaviour in class which has been very impressive. She is always willing to help her classmates and approaches her schoolwork with a can-do mindset.'},
-    ]},
-  ]},
-  { key:'personal', label:'6 · Teacher\'s Personal Comment', multi:false, subgroups:[
+  { key:'personal', label:'7 · Teacher\'s Personal Comment(s)', multi:true, maxSelect:6, subgroups:[
     { label:'Pride & Affirmation', options:[
+      {id:'pc8',  text:'[NAME] should be proud of her development, and I encourage her to continue in the same spirit next semester.'},
+      {id:'pc9',  text:'She should be proud of her achievements and efforts thus far. I look forward to seeing [NAME]\'s continued growth as she progresses through the senior phase of her journey at St Aidan\'s.'},
+      {id:'pc11', text:'As she has begun to open up to her peers and Pastoral Care class, it has been a joy to see her wit, humour and creativity shine through.'},
+    ]},
+    { label:'Positive Risk-taking', options:[
       {id:'pc1',  text:'I am very proud of her for taking this on and proving to herself that she is capable of leading others if she takes a little risk.'},
+    ]},
+    { label:'Encouragement | Leadership', options:[
       {id:'pc6',  text:'She is a highly engaged, attentive and empathetic student who demonstrates immense capacity for leadership.'},
       {id:'pc12', text:'[NAME] is a highly engaged, attentive and empathetic student who demonstrates immense capacity for leadership.'},
-    ]},
-    { label:'Leadership Encouragement', options:[
       {id:'pc4',  text:'As the year progresses, I hope [NAME] proactively seeks out ways to develop her potential for leadership.'},
       {id:'pc5',  text:'Though her official role as SOAR Captain ends this semester, I encourage [NAME] to continue to seek out opportunities to extend her leadership skills.'},
       {id:'pc7',  text:'[NAME] should be very proud of her leadership this semester, and should find every opportunity to nurture this next semester and beyond.'},
@@ -488,10 +547,7 @@ const DEFAULT_SECTIONS = [
       {id:'pc16', text:'[NAME] shows strong potential for future leadership in her final years, and should seek out further opportunities to develop her skills in this.'},
     ]},
     { label:'Growth & Development', options:[
-      {id:'pc8',  text:'[NAME] should be proud of her development, and I encourage her to continue in the same spirit next semester.'},
-      {id:'pc9',  text:'She should be proud of her achievements and efforts thus far. I look forward to seeing [NAME]\'s continued growth as she progresses through the senior phase of her learning journey.'},
-      {id:'pc2',  text:'It has been a privilege and joy to witness [NAME]\'s development since being her pastoral care and English teacher in Year 6.'},
-      {id:'pc11', text:'As she has begun to open up to her peers and Pastoral Care class, it has been a joy to see her wit, humour and creativity shine through.'},
+      {id:'pc11b', text:'As she has begun to open up to her peers and Pastoral Care class, it has been a joy to see her wit, humour and creativity shine through.'},
     ]},
     { label:'Broaden Connections', options:[
       {id:'pc14', text:'She has much to offer to her peers, and I encourage her to extend her friendship group to seek new connections with peers in her pastoral care class.'},
@@ -502,35 +558,95 @@ const DEFAULT_SECTIONS = [
       {id:'pc3',  text:'She must decide for herself if this is something she wishes to pursue. However, I have faith she will learn to make good choices in the future which will bring her meaning and success.'},
     ]},
   ]},
-  { key:'closing', label:'7 · Closing Remark', multi:false, subgroups:[
-    { label:'Pleasure — This Year', options:[
-      {id:'cl1',  text:'It has been a pleasure to be [NAME]\'s pastoral care teacher again this year.'},
-      {id:'cl3',  text:'It has been a pleasure to be [NAME]\'s pastoral care teacher again this year; I look forward to her continued growth as the semester continues.'},
-      {id:'cl6',  text:'It has been a pleasure to be [NAME]\'s pastoral care teacher this year; I look forward to her continued growth as the semester continues.'},
-      {id:'cl11', text:'It has been a pleasure to be [NAME]\'s teacher again this year; I look forward to her continued growth as the semester continues.'},
+  { key:'closing', label:'8 · Closing Comment(s)', multi:true, maxSelect:2, subgroups:[
+    { label:'Semester 1 — New PC Class Student', sems:['1'], options:[
+      {id:'cl_s1n1', text:'It has been a joy to be [NAME]\'s pastoral care teacher this year.'},
+      {id:'cl_s1n2', text:'It has been enjoyable to be [NAME]\'s pastoral care teacher this year; I look forward to her continued growth as the semester continues.'},
+      {id:'cl_s1n3', text:'It has been a joy to be [NAME]\'s pastoral care teacher this semester, and I look forward to getting to know her better in Semester Two.'},
     ]},
-    { label:'Semester Sign-off', options:[
-      {id:'cl4',  text:'It has been a pleasure to be [NAME]\'s pastoral care teacher this semester, and I look forward to getting to know her better in Semester Two.'},
-      {id:'cl7',  text:'It has been a joy to be [NAME]\'s Pastoral Care teacher this semester, and I look forward to continuing to get to know her better in Semester Two.'},
-      {id:'cl2',  text:'I look forward to her continued growth as the semester continues.'},
+    { label:'Semester 1 — Prior PC Class Student', sems:['1'], options:[
+      {id:'cl_s1p1', text:'It has been a pleasure to be [NAME]\'s pastoral care teacher this year; I look forward to her continued growth as the semester continues.'},
     ]},
-    { label:'Subject Relationship Mentioned', options:[
-      {id:'cl5',  text:'It has been a privilege and joy to witness [NAME]\'s growth and development as her Japanese teacher since Year 7 and pastoral care teacher.'},
-      {id:'cl10', text:'It has been a pleasure to be [NAME]\'s Japanese and now pastoral care teacher this year; I look forward to her continued growth as the semester continues.'},
+    { label:'Semester 2 — New PC Class Student', sems:['2'], options:[
+      {id:'cl_s2n1', text:'It has been a pleasure to be [NAME]\'s pastoral care teacher this year. I sincerely wish her the best for next year.'},
+      {id:'cl_s2n2', text:'It has been a joy to be [NAME]\'s pastoral care teacher this year. I sincerely wish her the best for next year.'},
     ]},
-    { label:'Forward-Looking', options:[
-      {id:'cl8', text:'I look forward to getting to know [NAME] better over the course of the year.'},
-      {id:'cl9', text:'I look forward to getting to know [NAME] better over the course of the rest of the year.'},
+    { label:'Semester 2 — Prior PC Class Student', sems:['2'], options:[
+      {id:'cl_s2p1', text:'It has been a pleasure to be [NAME]\'s pastoral care teacher again this year. I wish her all the best for next year.'},
+      {id:'cl_s2p2', text:'It has been a joy to be [NAME]\'s pastoral care teacher again this year. I wish her all the best for next year.'},
+    ]},
+    { label:'Forward-Looking', sems:['1','2'], options:[
+      {id:'cl_fw1', text:'I look forward to her continued growth as the semester continues.'},
+      {id:'cl_fw2', text:'I look forward to getting to know [NAME] better over the course of the year.'},
+      {id:'cl_fw3', text:'I look forward to getting to know [NAME] better over the course of the rest of the year.'},
+      {id:'cl_fw4', text:'[NAME] has made a strong and determined start to [YEAR_LEVEL]. I encourage her to maintain the momentum through the coming months, but equally to privilege those activities that allow her the time and space to reflect and regroup.'},
+      {id:'cl_fw5', text:'[NAME] has found her feet this year as a [YEAR_LEVEL] student. I encourage her to maintain the momentum through the coming months, but not to forget those activities that imbue her a sense of herself.'},
+      {id:'cl_fw6', text:'[NAME] has found her feet this year as a student leader. I am confident that [NAME] will continue to demonstrate flexibility and resilience during the months ahead. She continues to be an excellent role model for her peers.'},
+    ]},
+    { label:'Semester 2 — Encouragement', sems:['2'], options:[
+      {id:'cl_s2e1', text:'As Semester Two commences, I encourage [NAME] to continue to develop her habits of independent learning and to seek help as required.'},
+      {id:'cl_s2e2', text:'As the year continues, [NAME] will find she needs to devote greater attention to academic concerns. I encourage her to continue to embrace the breadth of opportunities that this Senior year has to offer.'},
+    ]},
+    { label:'Senior Students — Years 11 & 12', sems:['1','2'], seniors:true, options:[
+      {id:'cl_sr1', text:'The coming months will present considerable challenges to our Seniors. I am sure that [NAME] will meet these with confidence and resilience. She has the backing of a strong and supportive group of friends.'},
+      {id:'cl_sr2', text:'As a Senior student, [NAME] will need to be mindful that her actions and behaviour will always be under the spotlight. I am confident that she has the integrity and maturity to positively impact her peers.'},
     ]},
   ]},
 ];
 
 // ═══════════════════════════════════════════
+// COMMUNITY PARTICIPATION DATA
+// ═══════════════════════════════════════════
+const DEFAULT_COMMUNITY = {
+  openings: [
+    {id:'cop1', text:'She is an active and engaged member of the St Aidan\'s community'},
+    {id:'cop2', text:'She is a dedicated member of the St Aidan\'s community'},
+    {id:'cop3', text:'She demonstrates a commendable commitment to life beyond the classroom'},
+    {id:'cop4', text:'She makes a valued contribution to the co-curricular life of St Aidan\'s'},
+  ],
+  encouragements: [
+    {id:'cen1', text:'She is encouraged to explore the wide range of opportunities available to her at St Aidan\'s and consider getting involved in sport, music or one of the many clubs on offer.'},
+    {id:'cen2', text:'She would benefit from broadening her involvement in the co-curricular life of the school, and I encourage her to consider the many sporting, musical and extracurricular opportunities available to her.'},
+  ],
+  groups: {
+    Sport: [
+      'AFL','Artistic Gymnastics','Athletics','Badminton','Basketball','Cricket',
+      'Cross Country','Equestrian','Hockey','Netball','Rowing','Soccer',
+      'Swimming','Tennis','Touch Football','Volleyball'
+    ],
+    Music: [
+      'Chorale','Ensemble Volar','Con Brio','Symphonic Winds','Back-Beat Band','Two-Beat Band',
+      'Corelli Strings','Paganini Strings',
+      'Percussion Ensemble','Chamber Winds','String Quartet'
+    ],
+    Extracurricular: [
+      'Debating Club','Readers\' Cup','Australian Space Design Competition',
+      'Robotics & STEM Club','Coding & Robotics Club','Marie Curie Club',
+      'Technical Services','STAGE','Drama Performance',
+      'Interact','Anam Cara','Duke of Edinburgh\'s Award'
+    ]
+  }
+};
+
+const LS_COMMUNITY = 'ahs_pc_community_v1';
+function loadCommunity()  { try { const r=localStorage.getItem(LS_COMMUNITY); return r?JSON.parse(r):clone(DEFAULT_COMMUNITY); } catch(e){return clone(DEFAULT_COMMUNITY);} }
+function saveCommunity()  { localStorage.setItem(LS_COMMUNITY, JSON.stringify(communityData)); }
+
+// ═══════════════════════════════════════════
 // STORAGE
 // ═══════════════════════════════════════════
-const LS_SECS = 'ahs_pc_sections_v2';
+const LS_SECS = 'ahs_pc_sections_v15';
 const LS_BP   = 'ahs_pc_boilerplate_v2';
+const LS_DESC = 'ahs_pc_descriptors_v1';
 const clone   = o => JSON.parse(JSON.stringify(o));
+
+const DEFAULT_DESCRIPTORS = {
+  positive: ['joy', 'pleasure', 'privilege', 'delight', 'honour'],
+  developing: ['challenging', 'growth-oriented', 'demanding', 'stretching']
+};
+
+function loadDescriptors() { try { const r=localStorage.getItem(LS_DESC); return r?JSON.parse(r):clone(DEFAULT_DESCRIPTORS); } catch(e){return clone(DEFAULT_DESCRIPTORS);} }
+function saveDescriptors() { localStorage.setItem(LS_DESC, JSON.stringify(descriptors)); }
 
 function loadSections()    { try { const r=localStorage.getItem(LS_SECS); return r?JSON.parse(r):clone(DEFAULT_SECTIONS); } catch(e){return clone(DEFAULT_SECTIONS);} }
 function saveSections()    { localStorage.setItem(LS_SECS, JSON.stringify(sections)); }
@@ -542,6 +658,18 @@ function saveBp()          { localStorage.setItem(LS_BP, JSON.stringify(boilerpl
 // ═══════════════════════════════════════════
 let sections    = loadSections();
 let boilerplate = loadBoilerplate();
+let descriptors = loadDescriptors();
+let communityData = loadCommunity();
+
+// Community state — separate from sel
+const communityState = {
+  opening: null,
+  activities: [],
+  encouragement: null
+};
+
+// Personal comment pronoun toggle
+let personalPronoun = 'name'; // 'name' or 'she'
 const sel = {}; // selection state per section key
 
 function initSel() {
@@ -563,82 +691,286 @@ function switchTab(tab, btn) {
 // ═══════════════════════════════════════════
 // GENERATOR — render
 // ═══════════════════════════════════════════
+// ═══════════════════════════════════════════
+// COMMUNITY CARD — custom renderer
+// ═══════════════════════════════════════════
+function renderCommunityCard(body) {
+  body.innerHTML = '';
+
+  // Live preview box
+  const prev = document.createElement('div');
+  prev.className = 'com-preview-box';
+  prev.id = 'com-preview-box';
+  prev.innerHTML = '<strong>Assembled sentence preview</strong><span id="com-preview-text">Select an opening phrase and tick activities to build the sentence.</span>';
+  body.appendChild(prev);
+
+  // Opening phrases
+  const openLbl = document.createElement('div');
+  openLbl.className = 'com-section-label';
+  openLbl.textContent = 'Opening Phrase';
+  body.appendChild(openLbl);
+
+  const openOpts = document.createElement('div');
+  openOpts.className = 'com-opening-opts';
+  for (const op of communityData.openings) {
+    const el = document.createElement('div');
+    el.className = 'com-opening-opt' + (communityState.opening === op.id ? ' selected' : '');
+    el.id = `com-op-${op.id}`;
+    el.textContent = op.text;
+    el.onclick = () => {
+      communityState.opening = communityState.opening === op.id ? null : op.id;
+      document.querySelectorAll('.com-opening-opt').forEach(e => e.classList.remove('selected'));
+      if (communityState.opening) document.getElementById(`com-op-${op.id}`).classList.add('selected');
+      refreshCommunityPreview();
+      updatePreview();
+    };
+    openOpts.appendChild(el);
+  }
+  body.appendChild(openOpts);
+
+  // Activity checkboxes
+  const actLbl = document.createElement('div');
+  actLbl.className = 'com-section-label';
+  actLbl.textContent = 'Activities';
+  body.appendChild(actLbl);
+
+  const grid = document.createElement('div');
+  grid.className = 'com-activity-groups';
+  for (const [groupName, activities] of Object.entries(communityData.groups)) {
+    const col = document.createElement('div');
+    col.className = 'com-group';
+    const title = document.createElement('div');
+    title.className = 'com-group-title';
+    title.textContent = groupName;
+    col.appendChild(title);
+    for (const act of activities) {
+      const chip = document.createElement('label');
+      chip.className = 'com-activity-chip' + (communityState.activities.includes(act) ? ' checked' : '');
+      const cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.checked = communityState.activities.includes(act);
+      cb.addEventListener('change', () => {
+        if (cb.checked) {
+          if (!communityState.activities.includes(act)) communityState.activities.push(act);
+          chip.classList.add('checked');
+        } else {
+          communityState.activities = communityState.activities.filter(a => a !== act);
+          chip.classList.remove('checked');
+        }
+        refreshCommunityEncouragement();
+        refreshCommunityPreview();
+        updatePreview();
+      });
+      const span = document.createElement('span');
+      span.textContent = act;
+      chip.appendChild(cb);
+      chip.appendChild(span);
+      col.appendChild(chip);
+    }
+    grid.appendChild(col);
+  }
+  body.appendChild(grid);
+
+  // Encouragement phrases (shown when no activities selected)
+  const encLbl = document.createElement('div');
+  encLbl.className = 'com-section-label';
+  encLbl.id = 'com-enc-label';
+  encLbl.textContent = 'Encouragement to Participate';
+  encLbl.style.display = communityState.activities.length > 0 ? 'none' : '';
+  body.appendChild(encLbl);
+
+  const encOpts = document.createElement('div');
+  encOpts.className = 'com-enc-opts';
+  encOpts.id = 'com-enc-opts';
+  encOpts.style.display = communityState.activities.length > 0 ? 'none' : '';
+  for (const enc of communityData.encouragements) {
+    const el = document.createElement('div');
+    el.className = 'com-opening-opt' + (communityState.encouragement === enc.id ? ' selected' : '');
+    el.id = `com-enc-${enc.id}`;
+    el.textContent = enc.text;
+    el.onclick = () => {
+      communityState.encouragement = communityState.encouragement === enc.id ? null : enc.id;
+      document.querySelectorAll('.com-enc-opts .com-opening-opt').forEach(e => e.classList.remove('selected'));
+      if (communityState.encouragement) document.getElementById(`com-enc-${enc.id}`).classList.add('selected');
+      refreshCommunityPreview();
+      updatePreview();
+    };
+    encOpts.appendChild(el);
+  }
+  body.appendChild(encOpts);
+
+  refreshCommunityPreview();
+}
+
+function refreshCommunityEncouragement() {
+  const encLabel = document.getElementById('com-enc-label');
+  const encOpts  = document.getElementById('com-enc-opts');
+  const hasActs  = communityState.activities.length > 0;
+  if (encLabel) encLabel.style.display = hasActs ? 'none' : '';
+  if (encOpts)  encOpts.style.display  = hasActs ? 'none' : '';
+  if (hasActs) communityState.encouragement = null; // clear encouragement if activities selected
+}
+
+function refreshCommunityPreview() {
+  const el = document.getElementById('com-preview-text');
+  if (!el) return;
+  const txt = buildCommunityText();
+  el.textContent = txt || 'Select an opening phrase and tick activities to build the sentence.';
+  el.style.fontStyle = txt ? 'normal' : 'italic';
+}
+
+function buildCommunityText() {
+  // If encouragement selected and no activities, return encouragement sentence
+  if (communityState.activities.length === 0) {
+    if (communityState.encouragement) {
+      const enc = communityData.encouragements.find(e => e.id === communityState.encouragement);
+      return enc ? enc.text : '';
+    }
+    return '';
+  }
+
+  // Need opening phrase to build participation sentence
+  if (!communityState.opening) return '';
+  const op = communityData.openings.find(o => o.id === communityState.opening);
+  if (!op) return '';
+
+  const acts = communityState.activities;
+  let actStr = '';
+  if (acts.length === 1) {
+    actStr = acts[0];
+  } else if (acts.length === 2) {
+    actStr = `${acts[0]} and ${acts[1]}`;
+  } else {
+    actStr = acts.slice(0, -1).join(', ') + ' and ' + acts[acts.length - 1];
+  }
+
+  return `${op.text}, participating in ${actStr}.`;
+}
+
 function renderGeneratorPanel() {
   const container = document.getElementById('gen-sections');
   container.innerHTML = '';
+  container.style.cssText = 'display:flex; flex-direction:column; gap:32px;';
   for (const sec of sections) {
     const card = document.createElement('div');
     card.className = 'card';
-    // header
     const hdr = document.createElement('div');
     hdr.className = 'card-header';
     hdr.innerHTML = `<span class="card-title">${sec.label}</span>`;
     if (sec.required) hdr.innerHTML += `<span class="card-required">Required</span>`;
-    // actions group (expand all + clear)
     const acts = document.createElement('div');
     acts.className = 'card-header-actions';
-    const expBtn = document.createElement('button');
-    expBtn.className = 'section-expand';
-    expBtn.dataset.secKey = sec.key;
-    expBtn.dataset.expanded = 'false';
-    expBtn.textContent = 'Expand All';
-    expBtn.onclick = () => toggleExpandAll(sec.key, expBtn);
-    acts.appendChild(expBtn);
+    // Community card only gets a Clear button, no Expand All
+    if (!sec.custom) {
+      const expBtn = document.createElement('button');
+      expBtn.className = 'section-expand';
+      expBtn.dataset.secKey = sec.key;
+      // SOAR and RVE start fully expanded
+      const startsExpanded = sec.key === 'soar' || sec.key === 'rve';
+      expBtn.dataset.expanded = startsExpanded ? 'true' : 'false';
+      expBtn.textContent = startsExpanded ? 'Collapse All' : 'Expand All';
+      expBtn.onclick = () => toggleExpandAll(sec.key, expBtn);
+      acts.appendChild(expBtn);
+    }
     const clr = document.createElement('button');
     clr.className = 'section-clear'; clr.textContent = 'Clear';
-    clr.onclick = ()=>clearSection(sec.key, sec);
+    clr.onclick = () => {
+      if (sec.custom === 'community') {
+        communityState.opening = null;
+        communityState.activities = [];
+        communityState.encouragement = null;
+        renderCommunityCard(document.getElementById('com-card-body'));
+        updatePreview();
+      } else {
+        clearSection(sec.key, sec);
+      }
+    };
     acts.appendChild(clr);
+    // Pronoun toggle for personal comments
+    if (sec.key === 'personal') {
+      const toggle = document.createElement('div');
+      toggle.className = 'pronoun-toggle';
+      toggle.id = 'personal-pronoun-toggle';
+      const btnName = document.createElement('button');
+      btnName.textContent = 'Name';
+      btnName.className = personalPronoun === 'name' ? 'active' : '';
+      btnName.onclick = () => { personalPronoun = 'name'; btnName.classList.add('active'); btnShe.classList.remove('active'); updatePreview(); };
+      const btnShe = document.createElement('button');
+      btnShe.textContent = 'She';
+      btnShe.className = personalPronoun === 'she' ? 'active' : '';
+      btnShe.onclick = () => { personalPronoun = 'she'; btnShe.classList.add('active'); btnName.classList.remove('active'); updatePreview(); };
+      toggle.appendChild(btnName);
+      toggle.appendChild(btnShe);
+      acts.appendChild(toggle);
+    }
     hdr.appendChild(acts);
     card.appendChild(hdr);
-    // body
     const body = document.createElement('div');
     body.className = 'card-body';
-    // boilerplate
-    if (sec.key==='soar'||sec.key==='rve') {
-      const sem = document.getElementById('semester').value;
-      const txt = (sem&&boilerplate[sem]) ? boilerplate[sem][sec.key] : '— Select a year level and semester above to see the context sentence —';
-      const bp = document.createElement('div');
-      bp.className='boilerplate-box'; bp.id=`bp-box-${sec.key}`;
-      bp.innerHTML=`<strong>Auto-inserted context sentence</strong><span id="bp-text-${sec.key}">${txt}</span>`;
-      body.appendChild(bp);
+    if (sec.custom === 'community') {
+      body.id = 'com-card-body';
+      renderCommunityCard(body);
+    } else {
+      if (sec.key==='soar'||sec.key==='rve') {
+        const sem = document.getElementById('semester').value;
+        const yr  = document.getElementById('year-level').value;
+        const txt = (yr&&sem&&boilerplate[yr]&&boilerplate[yr][sem]) ? boilerplate[yr][sem][sec.key] : '— Select a year level and semester above to see the context sentence —';
+        const bp = document.createElement('div');
+        bp.className='boilerplate-box'; bp.id=`bp-box-${sec.key}`;
+        const bpLabel = sec.key==='rve' ? 'Unit content — woven into discussion sentence automatically' : 'Unit content — woven into participation sentence automatically';
+        bp.innerHTML=`<strong>${bpLabel}</strong><span id="bp-text-${sec.key}">${txt}</span>`;
+        body.appendChild(bp);
+      }
+      if (sec.multi) {
+        const tip=document.createElement('p');
+        tip.style.cssText='font-size:11px;color:var(--text-light);font-weight:500;line-height:1.5;margin-bottom:9px;';
+        tip.textContent=`Select up to ${sec.maxSelect||3} sentences from any category below.`;
+        body.appendChild(tip);
+      }
+      const grp=document.createElement('div');
+      grp.className='section-group'; grp.id=`gen-opts-${sec.key}`;
+      renderSecOptions(grp,sec);
+      body.appendChild(grp);
     }
-    // tip for multi
-    if (sec.multi) {
-      const tip=document.createElement('p');
-      tip.style.cssText='font-size:11px;color:var(--text-light);font-weight:500;line-height:1.5;margin-bottom:9px;';
-      tip.textContent=`Select up to ${sec.maxSelect||3} sentences from any category below.`;
-      body.appendChild(tip);
-    }
-    const grp=document.createElement('div');
-    grp.className='section-group'; grp.id=`gen-opts-${sec.key}`;
-    renderSecOptions(grp,sec);
-    body.appendChild(grp);
     card.appendChild(body);
     container.appendChild(card);
   }
+  onClosingContextChange();
 }
 
 function renderSecOptions(container, sec) {
   container.innerHTML='';
+  const alwaysOpen = sec.key === 'soar' || sec.key === 'rve';
   for (let sgi=0; sgi<sec.subgroups.length; sgi++) {
     const sg = sec.subgroups[sgi];
-    // Check if any option in this subgroup is currently selected — auto-open if so
     const hasSelected = sg.options.some(o =>
       sec.multi ? (sel[sec.key]||[]).includes(o.id) : sel[sec.key]===o.id
     );
+    const startOpen = alwaysOpen || hasSelected;
 
-    // Subgroup label (trigger)
+    // For closing section, pre-compute visibility based on current semester and year level
+    let semVisible = true;
+    if (sec.key === 'closing' && (sg.sems?.length > 0 || sg.seniors)) {
+      const sem = document.getElementById('semester').value;
+      const yr  = document.getElementById('year-level').value;
+      const isSenior = yr === 'Year 11' || yr === 'Year 12';
+      const semMatch = !sg.sems || sg.sems.length === 0 || !sem || sg.sems.includes(sem);
+      const seniorMatch = !sg.seniors || isSenior;
+      semVisible = semMatch && seniorMatch;
+    }
+
     const lbl = document.createElement('div');
-    lbl.className = 'subgroup-label' + (hasSelected ? ' open' : '');
+    lbl.className = 'subgroup-label' + (startOpen && semVisible ? ' open' : '');
     lbl.dataset.secKey = sec.key;
     lbl.dataset.sgi = sgi;
     lbl.innerHTML = `${sg.label}<span class="subgroup-arrow">▼</span>`;
+    if (!semVisible) lbl.style.display = 'none';
     lbl.onclick = () => toggleSubgroup(lbl, opts);
     container.appendChild(lbl);
 
-    // Options container — open only if a selection exists inside
     const opts = document.createElement('div');
-    opts.className = 'subgroup-options' + (hasSelected ? ' open' : '');
+    opts.className = 'subgroup-options' + (startOpen && semVisible ? ' open' : '');
+    if (!semVisible) opts.style.display = 'none';
     for (const opt of sg.options) {
       const el = makeSentEl(opt, sec);
       opts.appendChild(el);
@@ -733,6 +1065,10 @@ function clearSection(key,sec) {
 
 function clearAll() {
   for (const sec of sections) sel[sec.key]=sec.multi?[]:null;
+  communityState.opening = null;
+  communityState.activities = [];
+  communityState.encouragement = null;
+  personalPronoun = 'name';
   document.getElementById('student-name').value='';
   document.getElementById('year-level').value='';
   document.getElementById('semester').value='';
@@ -748,13 +1084,58 @@ function getBoilerplate(field) {
   return (boilerplate[yr] && boilerplate[yr][sem] && boilerplate[yr][sem][field]) || null;
 }
 
-function onSemesterChange() {
+function onClosingContextChange() {
+  const sem = document.getElementById('semester').value;
+  const yr  = document.getElementById('year-level').value;
+  const isSenior = yr === 'Year 11' || yr === 'Year 12';
+  const closingSec = sections.find(s => s.key === 'closing');
+  if (!closingSec) return;
+  const container = document.getElementById('gen-opts-closing');
+  if (!container) return;
+  const lbls = container.querySelectorAll('.subgroup-label');
+  lbls.forEach((lbl, i) => {
+    const sg = closingSec.subgroups[i];
+    if (!sg) return;
+    const semMatch = !sg.sems || sg.sems.length === 0 || !sem || sg.sems.includes(sem);
+    const seniorMatch = !sg.seniors || isSenior;
+    const visible = semMatch && seniorMatch;
+    const opts = lbl.nextElementSibling;
+    lbl.style.display = visible ? '' : 'none';
+    if (opts) {
+      if (!visible) {
+        opts.style.display = 'none';
+        opts.querySelectorAll('.sentence-option.selected').forEach(el => {
+          const id = el.dataset.id;
+          const arr = sel['closing'];
+          if (Array.isArray(arr)) { const idx = arr.indexOf(id); if (idx > -1) arr.splice(idx, 1); }
+          el.classList.remove('selected');
+        });
+      } else {
+        opts.style.display = '';
+      }
+    }
+  });
+  updatePreview();
+}
+
+function updateBoilerplateText() {
   ['soar','rve'].forEach(k=>{
     const el=document.getElementById(`bp-text-${k}`);
     if (!el) return;
     const txt = getBoilerplate(k);
     el.textContent = txt || '— Select a year level and semester above to see the context sentence —';
   });
+}
+
+function onYearLevelChange() {
+  updateBoilerplateText();
+  onClosingContextChange();
+  updatePreview();
+}
+
+function onSemesterChange() {
+  updateBoilerplateText();
+  onClosingContextChange();
   updatePreview();
 }
 
@@ -775,33 +1156,160 @@ function updatePreview() {
     const el=document.getElementById(`go-${o.id}`); if (el) el.innerHTML=optHTML(o);
   }
   const map=allOptsMap();
-  const res=t=>t.replace(/\[NAME\]/g,name);
-  const parts=[];
+  const res=t=>{
+    const yr = document.getElementById('year-level').value || '[Year Level]';
+    return t.replace(/\[NAME\]/g,name).replace(/\[YEAR_LEVEL\]/g,yr);
+  };
+  const para1=[]; // opening through participation
+  const para2=[]; // wellbeing, personal, closing
+  const PARA2_KEYS = new Set(['wellbeing','participation','personal','closing']);
   for (const sec of sections) {
-    // boilerplate first for soar/rve
+    const target = PARA2_KEYS.has(sec.key) ? para2 : para1;
+    // Community section — uses custom builder
+    if (sec.custom === 'community') {
+      refreshCommunityPreview();
+      const comTxt = buildCommunityText();
+      if (comTxt) target.push(comTxt);
+      continue;
+    }
+    // SOAR — participation first (with [SOAR_UNIT] woven in), then context boilerplate
+    if (sec.key==='soar') {
+      const soarUnit = extractSoarUnit(getBoilerplate('soar'));
+      const soarRes = t => {
+        let txt = res(t);
+        if (soarUnit) txt = txt.replace('[SOAR_UNIT]', soarUnit);
+        else txt = txt.replace(', in relation to [SOAR_UNIT]', '').replace(' about [SOAR_UNIT]', '').replace('[SOAR_UNIT]', '');
+        return txt;
+      };
+      const hasSoarSel = sec.multi ? (sel[sec.key]||[]).length > 0 : !!sel[sec.key];
+      if (sec.multi) {
+        for (const id of (sel[sec.key]||[])) { if (map[id]) target.push(soarRes(map[id].text)); }
+      } else {
+        if (sel[sec.key]&&map[sel[sec.key]]) target.push(soarRes(map[sel[sec.key]].text));
+      }
+      continue;
+    }
+    // RVE — weave unit content into discussion sentence via [RVE_UNIT]
+    if (sec.key==='rve') {
+      const rveUnit = extractRveUnit(getBoilerplate('rve'));
+      const rveRes = t => {
+        let txt = res(t);
+        if (rveUnit) txt = txt.replace('[RVE_UNIT]', rveUnit);
+        else txt = txt.replace(' [RVE_UNIT]', '').replace('[RVE_UNIT]', '');
+        return txt;
+      };
+      for (const id of (sel[sec.key]||[])) { if (map[id]) target.push(rveRes(map[id].text)); }
+      continue;
+    }
+    // Wellbeing — sentence 1 keeps [NAME], sentences 2 and 3 use She + connective
+    // For the 2nd selected option (idx===1), fuse its internal sentences with and/;
+    if (sec.key === 'wellbeing') {
+      const ids = sel[sec.key] || [];
+
+      // Helper: fuse a multi-sentence text into one by joining internal sentences
+      function fuseWellbeingSentences(txt) {
+        const parts = txt.split(/(?<=[.!?])\s+(?=[A-Z])/);
+        if (parts.length < 2) return txt;
+        const s1 = parts[0];
+        const s2raw = parts.slice(1).join(' ');
+        // Determine join type based on how s2 starts
+        const sheMatch = s2raw.match(/^She ([a-z])/);
+        const herMatch = s2raw.match(/^Her /i);
+        const contrastMatch = s2raw.match(/^(However|While|Though|Although|In her role|Through|I encourage|As a senior)/i);
+        if (sheMatch) {
+          // "She [verb]..." → "and [verb]..." — also strip a repeated adverb if present
+          let s2stripped = s2raw.replace(/^She /, '');
+          // Remove a repeated leading adverb (e.g. "consistently", "actively", "always")
+          s2stripped = s2stripped.replace(/^(consistently|actively|always|regularly|continually|constantly)\s+/i, (m) => {
+            // Only strip if the same word appears in s1
+            const word = m.trim().toLowerCase();
+            return s1.toLowerCase().includes(word) ? '' : m;
+          });
+          const joined = s1.replace(/[.!?]$/, '') + ' and ' + s2stripped;
+          return joined;
+        } else if (herMatch || contrastMatch) {
+          // Keep as separate clause with semicolon
+          const s2lower = s2raw.charAt(0).toLowerCase() + s2raw.slice(1);
+          return s1.replace(/[.!?]$/, '') + '; ' + s2lower;
+        }
+        // Default — just return as-is
+        return txt;
+      }
+
+      ids.forEach((id, idx) => {
+        if (!map[id]) return;
+        let txt = res(map[id].text);
+        if (idx === 0) {
+          // 1st option: keep [NAME] as-is
+          target.push(txt);
+        } else if (idx === 1) {
+          // 2nd option: replace leading name with She, then fuse internal sentences
+          txt = txt.replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'She');
+          txt = fuseWellbeingSentences(txt);
+          target.push(txt);
+        } else if (idx === 2) {
+          // 3rd option: Additionally, + lowercase + fuse
+          txt = txt.replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'she');
+          txt = 'Additionally, ' + txt;
+          txt = fuseWellbeingSentences(txt);
+          target.push(txt);
+        }
+      });
+      continue;
+    }
+    // boilerplate first for any other keyed sections (none currently, future-proofing)
     if (sec.key==='soar'||sec.key==='rve') {
       const bp = getBoilerplate(sec.key);
-      if (bp) parts.push(res(bp));
+      if (bp) target.push(res(bp));
     }
     if (sec.multi) {
-      for (const id of (sel[sec.key]||[])) { if (map[id]) parts.push(res(map[id].text)); }
+      for (const id of (sel[sec.key]||[])) {
+        if (!map[id]) continue;
+        let txt = res(map[id].text);
+        // Personal comments — apply pronoun toggle to sentences starting with [NAME]
+        if (sec.key === 'personal' && personalPronoun === 'she') {
+          txt = txt.replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'She');
+        }
+        target.push(txt);
+      }
     } else {
-      if (sel[sec.key]&&map[sel[sec.key]]) parts.push(res(map[sel[sec.key]].text));
+      if (sel[sec.key]&&map[sel[sec.key]]) {
+        let txt = res(map[sel[sec.key]].text);
+        if (sec.key === 'personal' && personalPronoun === 'she') {
+          txt = txt.replace(new RegExp('^' + name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), 'She');
+        }
+        target.push(txt);
+      }
     }
   }
   const pb=document.getElementById('preview-body');
-  if (!parts.length) {
+  if (!para1.length && !para2.length) {
     pb.innerHTML='<span class="placeholder-text">Enter a student name and begin selecting sentences to build the comment.</span>';
-    document.getElementById('word-count').textContent='0 words'; return;
+    document.getElementById('word-count').textContent='0 words';
+    const cc=document.getElementById('char-count');
+    cc.textContent='0 / 2300 chars'; cc.classList.remove('over-limit');
+    return;
   }
-  const full=parts.join(' ');
-  pb.textContent=full;
+  const p1 = para1.join(' ');
+  const p2 = para2.join(' ');
+  const segments = [p1, p2].filter(Boolean);
+  pb.innerHTML = segments.map(s => `<p style="margin-bottom:1.4em;">${s}</p>`).join('');
+  pb.lastElementChild && (pb.lastElementChild.style.marginBottom = '0');
+  const full = segments.join(' ');
   const wc=full.trim().split(/\s+/).length;
   document.getElementById('word-count').textContent=`${wc} word${wc!==1?'s':''}`;
+  const charCount=full.length;
+  const cc=document.getElementById('char-count');
+  cc.textContent=`${charCount.toLocaleString()} / 2,300 chars`;
+  cc.classList.toggle('over-limit', charCount>2300);
 }
 
 function copyComment() {
-  const text=document.getElementById('preview-body').textContent;
+  const pb = document.getElementById('preview-body');
+  const paras = pb.querySelectorAll('p');
+  const text = paras.length
+    ? Array.from(paras).map(p => p.textContent).filter(Boolean).join('\n\n')
+    : pb.textContent;
   if (!text.trim()) return;
   navigator.clipboard.writeText(text).then(()=>{
     const fb=document.getElementById('copy-feedback');
@@ -813,6 +1321,24 @@ function copyComment() {
 // ═══════════════════════════════════════════
 // BANK — boilerplate editor
 // ═══════════════════════════════════════════
+function extractSoarUnit(bp) {
+  if (!bp) return null;
+  return bp
+    .replace(/^SOAR lessons this semester\s*/i, '')
+    .replace(/^focused on\s*/i, '')
+    .replace(/^covered\s*/i, '')
+    .replace(/^centred (not only )?on\s*/i, '')
+    .replace(/^continued to build students['\u2019]s?\s*/i, 'students\' ')
+    .replace(/^placed a strong emphasis on\s*/i, '')
+    .replace(/^introduced\s*/i, '')
+    .replace(/\.$/, '');
+}
+
+function extractRveUnit(bp) {
+  if (!bp) return null;
+  return bp.replace(/^In Religious and Values Education,?\s*/i, '').replace(/\.$/, '');
+}
+
 function renderBoilerplateEditor() {
   const grid=document.getElementById('bp-editor-grid');
   grid.innerHTML='';
@@ -821,7 +1347,6 @@ function renderBoilerplateEditor() {
   const fields=[{key:'soar',label:'SOAR'},{key:'rve',label:'RVE'}];
 
   for (const yr of yearLevels) {
-    // Year heading
     const heading=document.createElement('div');
     heading.style.cssText='grid-column:1/-1;font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#2a4a7f;padding:10px 0 4px;border-top:1px solid var(--border);margin-top:4px;';
     heading.textContent=yr;
@@ -833,9 +1358,24 @@ function renderBoilerplateEditor() {
         grp.className='bp-group';
         grp.innerHTML=`<label class="field-label">${sem.label} — ${field.label}</label>`;
         const ta=document.createElement('textarea');
-        ta.id=`bp-ta-${yr.replace(' ','-')}-${sem.key}-${field.key}`;
-        ta.value=(boilerplate[yr]&&boilerplate[yr][sem.key]&&boilerplate[yr][sem.key][field.key])||'';
+        const taId=`bp-ta-${yr.replace(' ','-')}-${sem.key}-${field.key}`;
+        ta.id=taId;
+        const rawVal=(boilerplate[yr]&&boilerplate[yr][sem.key]&&boilerplate[yr][sem.key][field.key])||'';
+        ta.value=rawVal;
         grp.appendChild(ta);
+
+        // Woven-as preview
+        const preview=document.createElement('div');
+        preview.id=`bp-preview-${yr.replace(' ','-')}-${sem.key}-${field.key}`;
+        preview.style.cssText='font-size:10.5px;color:var(--text-light);font-style:italic;margin-top:3px;line-height:1.4;';
+        function setPreview(el, val, fkey) {
+          const unit = fkey==='soar' ? extractSoarUnit(val) : extractRveUnit(val);
+          el.textContent = unit ? `↳ woven as: "${unit}"` : '';
+        }
+        setPreview(preview, rawVal, field.key);
+        ta.addEventListener('input', () => setPreview(preview, ta.value, field.key));
+        grp.appendChild(preview);
+
         grid.appendChild(grp);
       }
     }
@@ -868,8 +1408,102 @@ function saveBoilerplate() {
 // ═══════════════════════════════════════════
 const bankOpen={};
 
+// ═══════════════════════════════════════════
+// BANK — descriptor word bank
+// ═══════════════════════════════════════════
+function renderDescriptorBank() {
+  const grid = document.getElementById('descriptor-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const lists = [
+    { key: 'positive', label: 'Positive Descriptors', hint: 'e.g. joy, pleasure, privilege' },
+    { key: 'developing', label: 'Developing Descriptors', hint: 'e.g. challenging, stretching' }
+  ];
+
+  for (const list of lists) {
+    const col = document.createElement('div');
+    col.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+
+    const heading = document.createElement('div');
+    heading.className = 'bank-subgroup-label';
+    heading.style.marginBottom = '4px';
+    heading.textContent = list.label;
+    col.appendChild(heading);
+
+    const tagWrap = document.createElement('div');
+    tagWrap.id = `desc-tags-${list.key}`;
+    tagWrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;min-height:32px;';
+
+    const words = descriptors[list.key] || [];
+    for (const word of words) {
+      tagWrap.appendChild(makeDescTag(word, list.key));
+    }
+    col.appendChild(tagWrap);
+
+    // Add input
+    const addRow = document.createElement('div');
+    addRow.style.cssText = 'display:flex;gap:6px;align-items:center;margin-top:4px;';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.id = `desc-input-${list.key}`;
+    inp.placeholder = list.hint;
+    inp.style.cssText = 'flex:1;font-size:12px;';
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addDescriptor(list.key); } });
+    const addBtn = document.createElement('button');
+    addBtn.className = 'btn btn-secondary';
+    addBtn.style.cssText = 'flex-shrink:0;font-size:0.58rem;padding:5px 10px;';
+    addBtn.textContent = '+ Add';
+    addBtn.onclick = () => addDescriptor(list.key);
+    addRow.appendChild(inp);
+    addRow.appendChild(addBtn);
+    col.appendChild(addRow);
+
+    grid.appendChild(col);
+  }
+}
+
+function makeDescTag(word, listKey) {
+  const tag = document.createElement('span');
+  tag.style.cssText = 'display:inline-flex;align-items:center;gap:5px;background:var(--navy-tint);border:1.5px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:600;color:var(--navy);';
+  tag.textContent = word;
+  const del = document.createElement('button');
+  del.style.cssText = 'background:none;border:none;cursor:pointer;color:var(--text-light);font-size:11px;padding:0;line-height:1;font-weight:700;';
+  del.textContent = '×';
+  del.title = 'Remove';
+  del.onclick = () => removeDescriptor(word, listKey);
+  tag.appendChild(del);
+  return tag;
+}
+
+function addDescriptor(listKey) {
+  const inp = document.getElementById(`desc-input-${listKey}`);
+  const word = inp ? inp.value.trim() : '';
+  if (!word) return;
+  if (!descriptors[listKey]) descriptors[listKey] = [];
+  if (descriptors[listKey].includes(word)) { inp.value = ''; return; }
+  descriptors[listKey].push(word);
+  saveDescriptors();
+  if (inp) inp.value = '';
+  renderDescriptorBank();
+}
+
+function removeDescriptor(word, listKey) {
+  if (!descriptors[listKey]) return;
+  descriptors[listKey] = descriptors[listKey].filter(w => w !== word);
+  saveDescriptors();
+  renderDescriptorBank();
+}
+
+function saveDescriptorBank() {
+  saveDescriptors();
+  const fb = document.getElementById('desc-saved-fb');
+  if (fb) { fb.style.opacity = '1'; setTimeout(() => fb.style.opacity = '0', 1800); }
+}
+
 function renderBankPanel() {
   renderBoilerplateEditor();
+  renderDescriptorBank();
   const container=document.getElementById('bank-sections');
   container.innerHTML='';
   for (const sec of sections) {
@@ -1022,8 +1656,8 @@ function rerenderBankSec(secKey) {
 // ─── Reset ───────────────────────────────────────────────────
 function resetToDefaults() {
   if (!confirm('Reset all comment bank sentences and context sentences to their original defaults? All custom additions and edits will be lost.')) return;
-  sections=clone(DEFAULT_SECTIONS); boilerplate=clone(DEFAULT_BOILERPLATE);
-  saveSections(); saveBp(); initSel();
+  sections=clone(DEFAULT_SECTIONS); boilerplate=clone(DEFAULT_BOILERPLATE); descriptors=clone(DEFAULT_DESCRIPTORS); communityData=clone(DEFAULT_COMMUNITY);
+  saveSections(); saveBp(); saveDescriptors(); saveCommunity(); initSel();
   renderGeneratorPanel(); updatePreview(); renderBankPanel();
 }
 
@@ -1031,6 +1665,7 @@ function resetToDefaults() {
 // INIT
 // ═══════════════════════════════════════════
 renderGeneratorPanel();
+onClosingContextChange();
 updatePreview();
 </script>
 </body>
